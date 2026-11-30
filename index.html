@@ -406,6 +406,13 @@ html.public .pvbar>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .themebtn:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
 @media (min-width:900px){ .top{gap:16px} html:not(.share) #writeBtn+.themebtn{margin-left:-6px} }
 @media (min-width:1280px) and (max-width:1399px){ html:not(.share) .tabs a{padding:0 11px} } /* with the appearance button the private header keeps its margin at 1280 px beside the curator line */
+/* Subscribe, in the preview bar: Accelerate Europe's Substack, in a new tab. */
+.subbtn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px 0 10px;border-radius:999px;background:color-mix(in srgb,var(--hot) 15%,var(--panel));color:var(--hot-ink);font:650 13px/1 var(--read);text-decoration:none;transition:background .16s var(--ease)}
+.subbtn svg{flex:none;width:15px;height:15px}
+@media (hover:hover){ .subbtn:hover{background:color-mix(in srgb,var(--hot) 26%,var(--panel))} }
+.subbtn:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media (max-width:389px){ .subbtn svg{display:none} .subbtn{padding:0 11px} }
+.fbbtn+.subbtn{margin-left:0}
 .fbbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:8px;font-weight:650;color:var(--ink);font-size:13.5px}
 .fbbtn .n{font-size:12px;font-weight:700;color:var(--hot-ink)}
 .fbbar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:6px;padding:calc(4px + env(safe-area-inset-top,0px)) 8px 4px 16px;background:var(--ink);color:var(--ground);font-weight:600;font-size:14px}
@@ -1278,7 +1285,7 @@ p.bsrc a{display:inline;padding:9px 0;color:var(--ink3);text-decoration:none}
 </head>
 <body>
 <div class="app" id="app">
-  <p class="pvbar"><b>Preview, not published</b><span><span class="pv-l">Record as of </span>27 November 2026</span><button type="button" class="fbbtn" data-fb>Feedback <span class="n" id="fbCount"></span></button></p>
+  <p class="pvbar"><b>Preview, not published</b><span><span class="pv-l">Record as of </span>27 November 2026</span><a class="subbtn" href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="m2.6 4.4 5.4 4.2 5.4-4.2"/></svg>Subscribe</a></p>
   <div class="fbbar" id="fbBar" role="status" hidden><span>Tap an item to comment</span><button type="button" data-fblist>All comments</button><button type="button" data-fbcancel>Cancel</button></div>
   <header class="top">
     <div class="brand">
@@ -4779,174 +4786,5 @@ document.addEventListener("click",function(e){
 
 </script>
 <div class="fbsheet" id="fbSheet" hidden><div class="fbpanel" id="fbPanel" role="dialog" aria-modal="true" aria-label="Feedback"></div></div>
-<script>
-/* Feedback on the public preview: comments are GitHub issues in the preview repository.
-   Tapping Feedback enters pick mode; tapping a run, figure, development, chart or Method section
-   opens a sheet that hands the comment to GitHub's new-issue form, prefilled. Open issues are read
-   back from GitHub's public API and shown as numbered dots and in a list. Only in the --public build. */
-(function(){
-"use strict";
-var REPO="accelerate-europe/pooling-tracker-preview";
-var API="https://api.github.com/repos/"+REPO+"/issues?state=open&per_page=100";
-var SNAP=window.__SNAP||{runs:{},developments:{},figures:{}};
-var MARK=/\x3C!-- pt-anchor: ([^>]+?) -->/; /* written as \x3C so the page's script tag stays plain */
-var items=[], loaded=false, failed=false, picking=false;
-var $=function(id){ return document.getElementById(id); };
-function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-function day(iso){ var d=new Date(iso); return isNaN(d)?"":d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
-function view(){ var v=document.querySelector(".view:not([hidden])"); return v?v.id.replace(/^v-/,""):"map"; }
-var VIEWNAME={map:"Map",trends:"Trends",database:"Knowledge base",policy:"Regulation",method:"Method"};
-function runName(id){ var r=SNAP.runs&&SNAP.runs[id]; return r&&r.name?r.name:id; }
-
-/* ---------- what a tap points at ---------- */
-var PICKABLE='.mpanel[data-mode="run"] .mhead,.mpanel[data-mode="run"] .mcell,.mrow[data-mpick],.bst,[data-cofig],details[data-method]>summary,details[data-runent]>summary,details[data-ent]>summary,details[data-fig]>summary,details[data-rule]>summary,details[data-concept]>summary,[data-trun],section.tchart,.method>h2,.method>p,.method>ul';
-/* The open run; in Compare the address holds the pinned run first and the open one after "+". */
-function hashRun(){ var h=(location.hash||"").slice(1).split("/"); if(h[0]!=="map"||!h[1]||h[1]==="c") return ""; var p=h[1].split("+"), v=p[p.length-1]; try{ return decodeURIComponent(v); }catch(e){ return v; } }
-function hashCo(){ var h=(location.hash||"").slice(1).split("/"); if(h[0]!=="map"||h[1]!=="c"||!h[2]) return ""; try{ return decodeURIComponent(h[2]); }catch(e){ return h[2]; } }
-function coName(id){ var c=SNAP.companies&&SNAP.companies[id]; return c&&c.name?c.name:id; }
-function figLabel(id){ var f=SNAP.figures&&SNAP.figures[id], m=f?String(f.metric||"").replace(/_/g," "):""; return f?(f.subject||id)+(m&&m!=="other"?" · "+m:""):id; }
-function anchorOf(el){
-  var e, id;
-  /* an open company: a figure row, or the card as a whole */
-  if((e=el.closest("[data-cofig]"))){ id=e.getAttribute("data-cofig"); return {key:"fig:"+id,label:figLabel(id),el:e}; }
-  if((e=el.closest("#mBody"))&&(id=hashCo())) return {key:"co:"+id,label:"Company · "+coName(id),el:e.querySelector(".mhead")||e};
-  /* a run's row in the list, and the brief's figures over it */
-  if((e=el.closest(".mrow[data-mpick]"))){ id=e.getAttribute("data-mpick"); return {key:"run:"+id,label:runName(id),el:e}; }
-  if((e=el.closest(".bst"))){ var bl=e.querySelector("span"); bl=bl?bl.textContent.trim():"Figure"; return {key:"brief:"+bl,label:"Map · "+bl,el:e}; }
-  if((e=el.closest('.mpanel[data-mode="run"] .mcell'))&&(id=hashRun())){ var lab=e.querySelector("span"); lab=lab?lab.textContent.trim():"Figure"; return {key:"run:"+id+"/"+lab,label:runName(id)+" · "+lab,el:e}; }
-  if((e=el.closest('.mpanel[data-mode="run"] #mBody'))&&(id=hashRun())) return {key:"run:"+id,label:runName(id),el:e.querySelector(".mhead")||e};
-  if((e=el.closest("details[data-runent]"))){ id=e.getAttribute("data-runent"); return {key:"run:"+id,label:runName(id),el:e.querySelector("summary")||e}; }
-  if((e=el.closest("[data-trun]"))){ id=e.getAttribute("data-trun"); return {key:"run:"+id,label:runName(id),el:e}; }
-  if((e=el.closest("details[data-ent]"))){ id=e.getAttribute("data-ent"); var d=SNAP.developments&&SNAP.developments[id]; return {key:"dev:"+id,label:d&&d.title?d.title:id,el:e.querySelector("summary")||e}; }
-  if((e=el.closest("details[data-fig]"))){ id=e.getAttribute("data-fig"); var f=SNAP.figures&&SNAP.figures[id]; return {key:"fig:"+id,label:f?(f.subject||id)+" · "+String(f.metric||"").replace(/_/g," "):id,el:e.querySelector("summary")||e}; }
-  if((e=el.closest("details[data-rule]"))){ id=e.getAttribute("data-rule"); var ru=SNAP.rules&&SNAP.rules[id]; return {key:"rule:"+id,label:"Regulation · "+(ru?(ru.short||ru.title):id),el:e.querySelector("summary")||e}; }
-  if((e=el.closest("details[data-method]"))){ id=e.getAttribute("data-method"); var sm=e.querySelector("summary .t")||e.querySelector("summary"); return {key:"kmethod:"+id,label:"Method · "+(sm?sm.textContent.trim():id),el:e.querySelector("summary")||e}; }
-  if((e=el.closest("details[data-concept]"))){ id=e.getAttribute("data-concept"); var co=SNAP.concepts&&SNAP.concepts[id]; return {key:"concept:"+id,label:"Concept · "+(co?co.term:id),el:e.querySelector("summary")||e}; }
-  if((e=el.closest("section.tchart"))){ var h=e.querySelector("h2"); h=h?h.textContent.trim():"Chart"; return {key:"chart:"+h,label:"Trends · "+h,el:e}; }
-  if((e=el.closest(".method>*"))){ var s=e; while(s&&s.tagName!=="H2") s=s.previousElementSibling; if(s) return {key:"method:"+s.textContent.trim(),label:"Method · "+s.textContent.trim(),el:s}; }
-  /* a tap on the map itself, with a run open, is about that run */
-  if(el.closest("#mapbox,#mW")&&(id=hashRun())) return {key:"run:"+id,label:runName(id),el:null};
-  var v=view(); return {key:"page:"+v,label:VIEWNAME[v]||v,el:null};
-}
-
-/* ---------- reading comments back ---------- */
-function parse(issue){
-  var body=String(issue.body||""), m=body.match(MARK), on=body.match(/\nOn: ([^\n]+)/);
-  var text=body.split(/\n\n---\nOn: /)[0].replace(MARK,"").trim();
-  return {key:m?m[1].trim():"page:general",label:on?on[1].trim():issue.title.replace(/^Feedback: /,""),text:text,user:issue.user&&issue.user.login||"",date:issue.created_at,replies:issue.comments||0,url:issue.html_url,n:issue.number};
-}
-/* The list is kept for two minutes in this tab, so moving between tabs does not spend GitHub's hourly allowance. */
-var KEY="pt-fb-v1";
-function load(force){
-  if(!window.fetch) return;
-  if(!force){ try{ var c=JSON.parse(sessionStorage.getItem(KEY)||"null"); if(c&&Date.now()-c.t<120000&&Array.isArray(c.items)){ items=c.items; loaded=true; failed=false; paint(); return; } }catch(e){} }
-  fetch(API,{headers:{Accept:"application/vnd.github+json"}}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(list){
-    items=list.filter(function(i){ return !i.pull_request; }).map(parse); loaded=true; failed=false; try{ sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),items:items})); }catch(e){} paint();
-  }).catch(function(){ failed=true; paint(); });
-}
-function countFor(key,deep){ return items.filter(function(c){ return c.key===key||(deep&&c.key.indexOf(key+"/")===0); }).length; }
-
-/* ---------- dots and the count ---------- */
-var pq=0;
-function paint(){ pq=0;
-  var b=$("fbCount"); if(b) b.textContent=loaded&&items.length?items.length:"";
-  Array.prototype.forEach.call(document.querySelectorAll("[data-fbn]"),function(e){ e.removeAttribute("data-fbn"); });
-  if(!items.length) return;
-  Array.prototype.forEach.call(document.querySelectorAll(PICKABLE),function(el){
-    if(!el.getClientRects().length) return;
-    var a=anchorOf(el); if(!a.el||a.el!==el) return;
-    var n=countFor(a.key,/^run:[^/]+$/.test(a.key)); if(n) el.setAttribute("data-fbn",n);
-  });
-  if($("fbSheet").getAttribute("data-mode")==="list") list();
-}
-function soon(){ if(!pq) pq=setTimeout(paint,250); }
-
-/* ---------- pick mode ---------- */
-function setPick(on){ picking=on; document.documentElement.classList.toggle("fbpick",on); $("fbBar").hidden=!on; }
-var down=null;
-function intercept(e){
-  if(!picking) return;
-  if(e.target.closest(".pvbar,#fbBar,#fbSheet")) return;
-  if(e.type==="pointerdown") down={x:e.clientX,y:e.clientY};
-  e.stopPropagation(); if(e.type==="click") e.preventDefault();
-  if(e.type!=="click") return;
-  /* a finger or mouse that moved was scrolling or dragging, not choosing */
-  if(down&&e.clientX!=null&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>10){ down=null; return; }
-  down=null; var a=anchorOf(e.target); setPick(false); compose(a);
-}
-["pointerdown","pointerup","mousedown","mouseup","touchend","click"].forEach(function(t){ document.addEventListener(t,intercept,true); });
-
-/* ---------- the sheet ---------- */
-function open(mode,html){ var s=$("fbSheet"); s.setAttribute("data-mode",mode); $("fbPanel").innerHTML=html; s.hidden=false; document.documentElement.classList.add("fbopen"); }
-function shut(){ $("fbSheet").hidden=true; $("fbSheet").removeAttribute("data-mode"); document.documentElement.classList.remove("fbopen"); }
-var cur=null;
-function compose(a){ cur=a;
-  var deep=/^run:[^/]+$/.test(a.key), here=items.filter(function(c){ return c.key===a.key||(deep&&c.key.indexOf(a.key+"/")===0); });
-  open("compose",'<div class="fb-h"><p class="fb-k">Comment on</p><h2>'+esc(a.label)+'</h2></div>'+
-    '<label class="sr" for="fbText">Comment</label><textarea id="fbText" rows="5" placeholder="What should change, and the source if you have one"></textarea>'+
-    '<div class="fb-act"><button type="button" class="btn primary" data-fbpost>Post on GitHub</button><button type="button" class="btn" data-fbclose>Cancel</button></div>'+
-    (here.length?'<h3 class="fb-sub">On this</h3>'+rows(here):""));
-  setTimeout(function(){ var t=$("fbText"); if(t) t.focus({preventScroll:true}); },60);
-}
-function rows(cs){ return '<ol class="fb-list">'+cs.map(function(c){
-  return '<li><p class="fb-on">'+esc(c.label)+'</p>'+(c.text?'<p class="fb-t">'+esc(c.text)+'</p>':"")+
-    '<p class="fb-m">'+esc(c.user)+' · '+esc(day(c.date))+(c.replies?' · '+c.replies+(c.replies===1?" reply":" replies"):"")+'</p>'+
-    '<p class="fb-l">'+(canGo(c.key)?'<button type="button" class="fb-lk" data-fbgo="'+esc(c.key)+'">Show on page</button>':"")+'<a class="fb-lk" href="'+esc(c.url)+'" target="_blank" rel="noopener">Open on GitHub</a></p></li>';
-}).join("")+'</ol>'; }
-function list(){
-  var body=failed?'<p class="fb-t">Comments could not be loaded. <a class="fb-lk" href="https://github.com/'+REPO+'/issues" target="_blank" rel="noopener">See them on GitHub</a></p>':
-    !loaded?'<p class="fb-t">Loading comments</p>':items.length?rows(items):'<p class="fb-t">No comments yet.</p>';
-  open("list",'<div class="fb-h"><h2>Feedback</h2><span class="n">'+(items.length||"")+'</span></div>'+
-    '<div class="fb-act"><button type="button" class="btn primary" data-fbpick>Comment on something</button><button type="button" class="btn" data-fbclose>Close</button></div>'+body);
-}
-function post(){
-  var t=($("fbText")||{}).value||"", a=cur; if(!a) return;
-  var page=location.href.split("#")[0]+(a.key.indexOf("run:")===0?"#map/"+encodeURIComponent(a.key.slice(4).split("/")[0]):"#"+view());
-  var body=t.trim()+"\n\n---\nOn: "+a.label+"\nPage: "+page+"\n\x3C!-- pt-anchor: "+a.key+" -->";
-  var url="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent("Feedback: "+a.label)+"&body="+encodeURIComponent(body);
-  window.open(url,"_blank","noopener"); shut();
-}
-function canGo(key){ var p=key.split(":"), k=p[0], r=p.slice(1).join(":"); return k==="page"?!!VIEWNAME[r]:/^(run|dev|fig|concept|rule|chart|method|kmethod|co|brief)$/.test(k); }
-function figCo(id){ var cs=SNAP.companies||{}; for(var k in cs){ if((cs[k].figs||[]).indexOf(id)>=0) return k; } return ""; }
-function go(key){
-  shut(); var p=key.split(":"), kind=p[0], rest=p.slice(1).join(":");
-  var after=function(sel,fn){ setTimeout(function(){ if(fn) fn(); var el=typeof sel==="function"?sel():document.querySelector(sel); if(!el) return; if(el.tagName==="DETAILS") el.open=true; el.scrollIntoView({block:"center",inline:"nearest"}); el.classList.add("fbflash"); setTimeout(function(){ el.classList.remove("fbflash"); },1600); },420); };
-  if(kind==="run"){ location.hash="map/"+encodeURIComponent(rest.split("/")[0]); return; }
-  if(kind==="dev"){ location.hash="knowledge/news"; after('details[data-ent="'+rest.replace(/"/g,"")+'"]',function(){ var b=document.querySelector('[data-dbs="devs"]'); if(b&&b.getAttribute("aria-pressed")!=="true") b.click(); }); return; }
-  if(kind==="fig"){ var fc=figCo(rest); if(fc){ location.hash="map/c/"+encodeURIComponent(fc); after('[data-cofig="'+rest.replace(/"/g,"")+'"]'); } else location.hash="map"; return; }
-  if(kind==="co"){ location.hash="map/c/"+encodeURIComponent(rest); return; }
-  if(kind==="brief"){ location.hash="map"; after(function(){ return [].filter.call(document.querySelectorAll(".bst"),function(b){ var s=b.querySelector("span"); return s&&s.textContent.trim()===rest; })[0]; }); return; }
-  if(kind==="kmethod"){ location.hash="knowledge/methods/"+encodeURIComponent(rest); return; }
-  if(kind==="concept"){ location.hash="knowledge/concepts"; after('details[data-concept="'+rest.replace(/"/g,"")+'"]'); return; }
-  if(kind==="rule"){ location.hash="knowledge/regulation"; after('details[data-rule="'+rest.replace(/"/g,"")+'"]'); return; }
-  if(kind==="chart"){ location.hash="trends"; after(function(){ return [].filter.call(document.querySelectorAll("section.tchart"),function(s){ var h=s.querySelector("h2"); return h&&h.textContent.trim()===rest; })[0]; }); return; }
-  if(kind==="method"){ location.hash="method"; after(function(){ return [].filter.call(document.querySelectorAll(".method>h2"),function(h){ return h.textContent.trim()===rest; })[0]; }); return; }
-  if(VIEWNAME[rest]) location.hash=rest;
-}
-
-/* ---------- wiring ---------- */
-document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-fb],[data-fbcancel],[data-fblist],[data-fbclose],[data-fbpost],[data-fbpick],[data-fbgo],#fbSheet");
-  if(!t) return;
-  if(t.hasAttribute("data-fb")){ if(picking) setPick(false); else { shut(); setPick(true); } }
-  else if(t.hasAttribute("data-fbcancel")) setPick(false);
-  else if(t.hasAttribute("data-fblist")){ setPick(false); list(); }
-  else if(t.hasAttribute("data-fbclose")) shut();
-  else if(t.hasAttribute("data-fbpost")) post();
-  else if(t.hasAttribute("data-fbpick")){ shut(); setPick(true); }
-  else if(t.hasAttribute("data-fbgo")) go(t.getAttribute("data-fbgo"));
-  else if(t.id==="fbSheet"&&e.target===t) shut();
-});
-/* Escape ends Feedback first, before the map or a sheet beneath it hears it, so an open run stays open. */
-window.addEventListener("keydown",function(e){ if(e.key!=="Escape") return; if(picking){ setPick(false); e.stopPropagation(); } else if(!$("fbSheet").hidden){ shut(); e.stopPropagation(); } },true);
-/* Coming back to the tab, after posting on GitHub perhaps, reads the list afresh. */
-document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") load(true); });
-new MutationObserver(soon).observe(document.querySelector("main"),{childList:true,subtree:true});
-window.addEventListener("hashchange",soon);
-load();
-window.__fb={items:function(){ return items; },anchorOf:anchorOf,reload:load};
-})();
-</script>
 </body>
 </html>
