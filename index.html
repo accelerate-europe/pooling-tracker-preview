@@ -1079,14 +1079,13 @@ p.bsrc a{display:inline;padding:9px 0;color:var(--ink3);text-decoration:none}
 .mwhy .wtext p{font-size:16px}
 .mwhy .wtext p.wlead{font-size:18.5px}
 .mwhyrow{margin:12px 0 4px}
-/* On wider screens the Map tab is a page: the map fills the first screen and the footer follows below it. */
+/* On wider screens the Map tab fills the screen and never scrolls as a page, so the wheel has one job wherever it is:
+   over the map it zooms, over the panel it scrolls the panel. The footer closes the panel's list, as on phones; .mpagefoot
+   only holds the copy that the list takes. */
 .mpagefoot{display:none}
 @media (min-width:900px), (min-width:720px) and (orientation:landscape), (min-width:560px) and (max-height:500px){
-  #v-map{overflow:hidden auto;overscroll-behavior-y:auto}
+  #v-map{overflow:hidden}
   #v-map>.mwrap{position:relative;top:auto;right:auto;bottom:auto;left:auto;height:100%}
-  .mbody{overscroll-behavior-y:auto}
-  .mpagefoot{display:block;padding:0 24px}
-  .mpagefoot .sig{margin-top:0;max-width:1100px}
 }
 .mbody>.sig{margin-top:36px}
 /* Off-screen Trends cards are laid out only when they come near the screen; their size is remembered once seen. */
@@ -3034,7 +3033,7 @@ function browseHtml0(){
   if(!MP.more&&list.length>cut) h+='<button type="button" class="btn quiet mmore" data-mmore>Show all '+list.length+'</button>';
   return h+sig();
 }
-function sig(){ var f=document.querySelector(".mpagefoot .sig"); return !side()&&f?f.outerHTML:""; }
+function sig(){ var f=document.querySelector(".mpagefoot .sig"); return f?f.outerHTML:""; }
 function renderPanel(keepScroll){
   syncTimeline(); mapChrome();
   var b=$("mBody"), r=mrun(MP.run), mode=MP.layer==="reg"?"reg:"+MP.jur:MP.layer==="co"?"co:"+MP.coSel+":"+(MP.coCl||""):r?"run:"+r.id:"browse", top=b.scrollTop, open=keepOpen(b,"data-mre"), openR=keepOpen(b,"data-rule"), full=b.querySelector(".mfull[open]");
@@ -3361,9 +3360,9 @@ function scatterChart(el,o){
     c.pts=c.svg.append("g").attr("clip-path","url(#"+c.cid+")");
     c.fit.attr("clip-path","url(#"+c.cid+")"); c.fitHalo.attr("clip-path","url(#"+c.cid+")");
     if(o.zoom){
-      /* Pinch on a touch screen, pinch on a trackpad or Ctrl and the wheel elsewhere zooms the time axis; once zoomed, a drag pans and a double tap resets. */
+      /* Pinch on a touch screen, pinch on a trackpad or Ctrl and the wheel elsewhere zooms the time axis; a plain wheel always scrolls the page, zoomed or not. Once zoomed, a drag pans and a double tap resets. */
       c.zm=d3.zoom().scaleExtent([1,24]).extent([[m.l,0],[W-m.r,H]]).translateExtent([[m.l,0],[W-m.r,H]])
-        .filter(function(e){ if(e.type==="wheel") return e.ctrlKey||!!TR.zx; if(e.type==="dblclick") return false; if(e.touches) return e.touches.length>=2; if(e.type==="mousedown") return !!TR.zx&&e.button===0; return false; })
+        .filter(function(e){ if(e.type==="wheel") return e.ctrlKey; if(e.type==="dblclick") return false; if(e.touches) return e.touches.length>=2; if(e.type==="mousedown") return !!TR.zx&&e.button===0; return false; })
         .on("zoom",function(e){ if(!c.bx) return; var d=e.transform.k<=1.001?null:e.transform.rescaleX(c.bx).domain(); TR.zx=d; el.classList.toggle("zoomed",!!d); fitTip(c,null); hover(c,null,c.o); if(c.o&&c.o.onZoom) c.o.onZoom(); });
       c.svg.call(c.zm).on("dblclick.zoom",null).on("dblclick",function(){ if(TR.zx) trZoomReset(); });
       /* Zoomed in on a touch screen, one finger moving sideways pans the time axis and one moving up or down scrolls the page,
