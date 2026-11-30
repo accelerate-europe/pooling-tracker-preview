@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Distributed Training Tracker</title>
-<script>(function(){ var t="light"; try{ if(localStorage.getItem("dtt-theme")==="dark") t="dark"; }catch(e){} document.documentElement.setAttribute("data-theme",t); })(); /* light for everyone unless dark was chosen here */</script>
+<script>(function(){ var t="light"; try{ localStorage.removeItem("dtt-theme"); }catch(e){} try{ if(sessionStorage.getItem("dtt-theme")==="dark") t="dark"; }catch(e){} document.documentElement.setAttribute("data-theme",t); })(); /* every visit opens light; Dark lasts only while this tab is open, and a Dark kept by an older build is forgotten */</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -2144,17 +2144,17 @@ function toast(msg,undo){
   toastT=setTimeout(hideToast,undo?3200:2200);
 }
 /* Appearance: Light for everyone by default, whatever the device is set to, and Dark when chosen with the button at the end of the header.
-   The choice is kept in this browser; the page's colours follow data-theme on the root, and the map and the corridor repaint on "dtt-theme".
+   Every visit opens light: Dark is kept only for this tab (sessionStorage), never across visits; the page's colours follow data-theme on the root, and the map and the corridor repaint on "dtt-theme".
    A host page that sets its own theme is overruled, so the tracker stays light unless Dark was chosen here. */
 var THEME={word:{light:"Light",dark:"Dark"},
   icon:{light:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M3.9 14.1 5 13M13 5l1.1-1.1"/></svg>',
     dark:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 11.2A6.3 6.3 0 0 1 6.8 3.2a6.3 6.3 0 1 0 8 8z"/></svg>'}};
-function themeNow(){ try{ return localStorage.getItem("dtt-theme")==="dark"?"dark":"light"; }catch(e){ return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"; } }
+function themeNow(){ try{ return sessionStorage.getItem("dtt-theme")==="dark"?"dark":"light"; }catch(e){ return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"; } }
 function themeBtnSync(){ var b=$("themeBtn"); if(!b) return; var t=themeNow(), nx=t==="dark"?"light":"dark";
   if(b._t!==t){ b._t=t; b.innerHTML=THEME.icon[t]; }
   var l="Appearance: "+THEME.word[t]+". Switch to "+THEME.word[nx]; b.setAttribute("aria-label",l); b.title=l; }
 function themeApply(t,say){
-  try{ if(t==="dark") localStorage.setItem("dtt-theme","dark"); else localStorage.removeItem("dtt-theme"); }catch(e){}
+  try{ if(t==="dark") sessionStorage.setItem("dtt-theme","dark"); else sessionStorage.removeItem("dtt-theme"); }catch(e){}
   document.documentElement.setAttribute("data-theme",t);
   themeBtnSync(); try{ window.dispatchEvent(new Event("dtt-theme")); }catch(e){}
   if(say) toast(THEME.word[t]+" appearance"); }
