@@ -1002,11 +1002,13 @@ a.est:hover span{color:var(--ink);background:var(--line2)}
 /* The brief over the list. Phone: one clear button that opens the text in a sheet, then the figures in a row swiped sideways.
    Wider screens: the text in place and the figures in a grid. */
 .mbrief{display:flex;flex-direction:column;gap:10px;margin:12px 0 2px}
-.bwhy{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border-radius:12px;background:var(--sunk);font:650 15px/1.25 var(--read);color:var(--ink);text-align:left;transition:background .16s var(--ease)}
+.bwhy{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:46px;padding:12px 12px 12px 12px;border-radius:12px;background:var(--sunk);font:400 15.5px/1.45 var(--ui);color:var(--ink);text-align:left;transition:background .16s var(--ease)}
+.bwhy .bwmore{display:inline-flex;align-items:center;gap:3px;margin-left:2px;padding:4px 8px 4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--edge);font:650 12.5px/1 var(--read);vertical-align:1px;white-space:nowrap}
 .bwhy svg{flex:none;width:18px;height:18px}
+.bwhy>svg:first-child{margin-top:1px}
 .bwhy svg:first-child{color:var(--hot-d)}
 .bwhy span{flex:1;min-width:0}
-.bwhy svg:last-child{width:15px;height:15px;color:var(--ink3)}
+.bwhy .bwmore svg{width:13px;height:13px;color:var(--ink2)}
 .bwhy:active{background:var(--line)}
 /* The record's figures sit in a grid on every screen, the growth estimate across the top: nothing runs off the edge to be swiped. */
 .bstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 4px}
@@ -1035,7 +1037,7 @@ a.est:hover span{color:var(--ink);background:var(--line2)}
   .mwrap>.mapbox{grid-column:1;grid-row:2}
   .mwrap>.mpanel{grid-column:2;grid-row:1/-1}
 }
-.mfhd{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 20px 0 24px;font:650 14px/1.2 var(--read);letter-spacing:.005em;color:var(--ink);text-align:left;transition:color .16s var(--ease)}
+.mfhd{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 20px 9px 24px;font:400 15.5px/1.4 var(--ui);letter-spacing:.005em;color:var(--ink);text-align:left;transition:color .16s var(--ease)}
 .mfhd svg{flex:none;width:15px;height:15px}
 .mfhd svg:first-child{color:var(--hot-d)}
 .mfhd>span:not(.mfgo){flex:1;min-width:0}
@@ -1211,7 +1213,6 @@ html.ae .app{grid-template-rows:auto auto minmax(0,1fr)}
 html.ae .aebar{display:flex;align-items:center;gap:6px 18px;min-height:42px;padding:env(safe-area-inset-top,0px) 10px 0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 html.ae .aeid{margin-right:auto;display:flex;align-items:center;gap:12px;min-width:0}
 html.ae .aebar .aelink{display:block;padding:5px 0;border:0;font-size:1.05rem}
-html.ae .aepv{display:none;font:500 12px/1 var(--read);color:var(--ink3);white-space:nowrap}
 html.ae .aenav{display:flex;gap:18px}
 html.ae .aenav a{font:500 13px/1 var(--read);color:var(--ink3);text-decoration:none;padding:10px 0}
 html.ae .aenav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--link-line);text-underline-offset:3px}
@@ -1227,11 +1228,7 @@ html.ae .tabs a:hover,html.ae .tabs a[aria-current="page"]:hover{color:var(--ink
 html.ae .tabs a[aria-current="page"]{color:var(--ink);font-weight:650;background:none;box-shadow:none}
 html.ae .tabs a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
 html.ae #writeBtn{margin-left:auto}
-html.ae .aepvt{display:none;margin-left:auto;font:500 12.5px/1 var(--read);color:var(--ink3);white-space:nowrap}
-html.ae .aepvt b{font-weight:600;color:var(--ink2)}
-html.ae.public .aepvt{display:block}
 @media (max-width:1279px){ html.ae .top .pn{display:none} }
-@media (max-width:1099px){ html.ae.public .aepvt{display:none} html.ae.public .aepv{display:inline} }
 @media (max-width:899px){ html.ae .top .brand{display:none} }
 @media (max-width:719px){
   html.ae .aebar{min-height:40px;padding:env(safe-area-inset-top,0px) 4px 0 16px;gap:10px}
@@ -1241,7 +1238,6 @@ html.ae.public .aepvt{display:block}
   html.ae .tabs{display:flex;padding:0;border-radius:0;background:none;gap:0;justify-content:space-between;flex:1}
   html.ae .tabs a,html.ae:not(.share) .tabs a{min-height:50px;padding:0 4px;font-size:16px;letter-spacing:-.01em}
 }
-@media (max-width:389px){ html.ae.public .aepv{display:none} }
 @media (max-width:359px){ html.ae .tabs a,html.ae:not(.share) .tabs a{font-size:15px} }
 
 /* orange stays for the wordmark and the record (runs, markers, lines in charts); controls and links are dark */
@@ -1388,7 +1384,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
 <div class="app" id="app">
   <div class="fbbar" id="fbBar" role="status" hidden><span>Tap an item to comment</span><button type="button" data-fblist>All comments</button><button type="button" data-fbcancel>Cancel</button></div>
   <div class="aebar">
-    <span class="aeid"><a class="aelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="aepv">Preview</span></span>
+    <span class="aeid"><a class="aelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a></span>
     <nav class="aenav" aria-label="Accelerate Europe"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a></nav>
     <button type="button" class="themebtn" id="themeBtn" data-themecycle aria-label="Appearance"></button>
   </div>
@@ -1409,7 +1405,6 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h10M4 10.5l6.8-6.8a1.4 1.4 0 0 1 2 2L6 12.5l-2.6.6z"/></svg>
       <span>Write draft</span>
     </button>
-    <span class="aepvt"><b>Preview, not published</b><span class="aesep"> · </span><span class="pv-l">Record as of </span>27 November 2026</span>
   </header>
 
   <main>
@@ -1448,7 +1443,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
           <div class="mbody" id="mBody"></div>
         </aside>
       </div>
-    <div class="mpagefoot"><footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/preview_/readiness/index.html" target="_blank" rel="noopener">Readiness tracker</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer></div>
+    <div class="mpagefoot"><footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer></div>
     </section>
 
     <section class="view" id="v-inbox" hidden>
@@ -1458,7 +1453,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
         <p class="note-line" id="dataNote" hidden></p>
         <div id="steps"></div>
         <div id="rows"></div>
-        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/preview_/readiness/index.html" target="_blank" rel="noopener">Readiness tracker</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
+        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
       </div>
       <article class="detail scroll" id="detail"></article>
     </section>
@@ -1501,7 +1496,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
         </div>
         <div id="dbReg" hidden><div id="polList"></div></div>
         <div id="dbMet" hidden><div id="metList"></div></div>
-        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/preview_/readiness/index.html" target="_blank" rel="noopener">Readiness tracker</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
+        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
       </div>
       <div class="mfilt" id="kbFilt" hidden><div class="mfpanel" role="dialog" aria-modal="true" aria-labelledby="kbFTitle">
         <div class="mfhead"><h2 class="mfh" id="kbFTitle">Filter</h2><button type="button" class="link" data-kbclear>Clear all</button></div>
@@ -1536,7 +1531,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
             <div id="fgList"></div>
           </div>
         </div>
-        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/preview_/readiness/index.html" target="_blank" rel="noopener">Readiness tracker</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
+        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
       </div>
     </section>
 
@@ -1572,7 +1567,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
         <h2 class="h2">Record</h2>
         <p>Sources are scanned weekly and each addition is reviewed before it enters the record. Each run has its own address, so it can be linked and cited.</p>
         <p>Cite as: <span data-citeall></span></p>
-        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/preview_/readiness/index.html" target="_blank" rel="noopener">Readiness tracker</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
+        <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
       </div>
     </section>
 
@@ -1624,7 +1619,7 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
             <span class="note" id="draftNote"></span>
           </div>
           <article class="paper" id="paper"></article>
-          <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/preview_/readiness/index.html" target="_blank" rel="noopener">Readiness tracker</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
+          <footer class="sig"><p><a class="saelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a><span class="sdot">·</span>curated by Rafael Andersson Lipcsey (Director of Compute and Security Research, Accelerate Europe)</p><p><span class="sasof">Data as of <span data-sasof></span><span class="sdot">·</span></span><span class="snw"><a href="#knowledge/methods">Full method</a><span class="sdot">·</span><button type="button" class="scite" data-cite="" aria-haspopup="dialog">Cite</button></span></p><p>Quotations from sources remain with their rights holders and are reproduced as quotations.</p><p class="aefoot"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://aisi.accelerate-europe.org/" target="_blank" rel="noopener">AI Security Institutes tracker</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a><a href="https://acceurope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p></footer>
         </div>
       </div>
     </section>
@@ -3067,12 +3062,13 @@ function briefFig(id){ return (S.figs||[]).filter(function(f){ return f.id===id;
 var UPARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>';
 var INFO='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 8.2v4.6M9 5.6v.1"/></svg>';
 var WHY_SRC=[{n:"Epoch AI, AI Chip Imports explorer (October 2026)",u:"https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer",g:"Secondary"},{n:"Epoch AI, AI Chip Imports data (India and Japan shares calculated from it)",u:"https://epoch.ai/data/ai-chip-imports",g:"Secondary"}];
+/* What the tracker is, in one sentence that shows without a click (Matthias Samwald, 30 November 2026); More opens the rest. */
+var WHY_LINE="This tracker, launched by Accelerate Europe, captures distributed training runs worldwide, the companies building their software and networks, the regulation that bears on them and the trends they show.";
 function whyHtml(){
   var rl=function(id,t){ return '<a href="#knowledge/regulation/'+id+'">'+t+'</a>'; };
   return '<div class="wgrid"><div class="wtext">'+
     '<p class="wlead">The United States has received 72% of the world’s new AI compute since 2022. China received about 10%, the whole European Union 5%, and India and Japan about 1.6% each, leaving middle powers far behind.</p>'+
     '<p>Distributed training, training one model across several physically distant pools of compute under one coordinator, is becoming viable even over long distances and slow connections. Regulation such as the EU’s proposed '+rl("eu-cloud-ai-development-act","Cloud and AI Development Act")+' and China’s plan for a '+rl("cn-national-computing-network-2023","national computing network")+' is starting to incorporate the pooling of compute.</p>'+
-    '<p>This tracker, launched by Accelerate Europe, captures distributed training runs worldwide, the companies building their software and networks, the regulation that bears on them and the trends they show.</p>'+
     '</div>'+
     '<p class="bsrc">Sources: '+WHY_SRC.map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>'; }).join(" · ")+'</p></div>';
 }
@@ -3085,7 +3081,7 @@ function briefHtml(){
   /* Epoch's growth estimate leads: it is the trend the record sits in. */
   var tiles=(eg?st(fmtN(eg.value)+"×","yearly growth of decentralised training compute"+(efr?", against "+fmtN(efr.value)+"× at the frontier (Epoch AI)":" (Epoch AI)"),"#knowledge/methods/epoch","bgrow"):"")+
     st(fmtN(real.length),"demonstrated runs")+(big?st(fmtParams(big.params),"largest demonstrated model"):"")+(far?st(fmtN(Math.round(far.dist))+" km","longest demonstrated link"):"")+(slow?st(fmtLink(slow.link),"slowest demonstrated link"):"");
-  var md=briefMode(), lead=md==="over"?"":'<button type="button" class="bwhy" data-mwhy aria-haspopup="dialog">'+INFO+'<span>What is this tracker?</span>'+UPARR+'</button>';
+  var md=briefMode(), lead=md==="over"?"":whyBtn();
   return '<section class="mbrief'+(md==="phone"?"":" wide")+'" data-bmode="'+md+'" aria-label="In brief">'+lead+'<div class="bstats">'+tiles+'</div></section>';
 }
 /* Where the why text goes: on a large screen it is a field above the map, open at first and folded by its arrow
@@ -3103,13 +3099,13 @@ function syncOver(){
   var want=on?(f?"f":"o"+S.runs.length+"."+(S.companies||[]).length+"."+(S.rules||[]).length):"off";
   if(o.getAttribute("data-st")===want) return;
   o.setAttribute("data-st",want); o.hidden=!on; o.setAttribute("data-f",f?"1":"0");
-  if(on) o.innerHTML='<button type="button" class="mfhd" data-mfield aria-expanded="'+(!f)+'" aria-controls="mFieldBody">'+INFO+'<span>What is this tracker?</span><span class="mfgo">'+(f?'Show':'Hide')+(f?DOWNARR:UPARR)+'</span></button>'+
+  if(on) o.innerHTML='<button type="button" class="mfhd" data-mfield aria-expanded="'+(!f)+'" aria-controls="mFieldBody">'+INFO+'<span class="mfline">'+WHY_LINE+'</span><span class="mfgo">'+(f?'More':'Less')+(f?DOWNARR:UPARR)+'</span></button>'+
     (f?'':'<div class="mfbody" id="mFieldBody">'+whyHtml()+'</div>');
   /* The field takes height from the map, so the map is measured and fitted again. */
   if(MP.built) window.dispatchEvent(new Event("resize"));
 }
 function whyOtherLayer(){ return (MP.layer==="co"&&!MP.coSel&&!MP.coCl&&!MP.coAll)||(MP.layer==="reg"&&!MP.jur); } /* a type or city list opens with its way back, not the brief */
-function whyBtn(){ return '<button type="button" class="bwhy" data-mwhy aria-haspopup="dialog">'+INFO+'<span>What is this tracker?</span>'+UPARR+'</button>'; }
+function whyBtn(){ return '<button type="button" class="bwhy" data-mwhy aria-haspopup="dialog">'+INFO+'<span class="bl">'+WHY_LINE+' <span class="bwmore">More'+UPARR+'</span></span></button>'; }
 function openWhy(){ var m=$("mWhy"); if(!m) return; MP.wFrom=document.activeElement; $("mWhyBody").innerHTML=whyHtml(); m.hidden=false; requestAnimationFrame(function(){ m.classList.add("on"); }); var d=m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); }
 function closeWhy(){ var m=$("mWhy"); if(!m||m.hidden) return; m.classList.remove("on"); setTimeout(function(){ if(!m.classList.contains("on")) m.hidden=true; },300); var f=MP.wFrom; MP.wFrom=null; if(f&&f.focus&&document.contains(f)) f.focus({preventScroll:true}); }
 function browseHtml(){ return cmpBar()+browseHtml0(); }
