@@ -1213,14 +1213,16 @@ html.ae .app{grid-template-rows:auto auto minmax(0,1fr)}
 html.ae .aebar{display:flex;align-items:center;gap:6px 18px;min-height:42px;padding:env(safe-area-inset-top,0px) 10px 0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 html.ae .aeid{margin-right:auto;display:flex;align-items:center;gap:12px;min-width:0}
 html.ae .aebar .aelink{display:block;padding:5px 0;border:0;font-size:1.05rem}
-html.ae .aenav{display:flex;gap:18px}
-html.ae .aenav a{font:500 13px/1 var(--read);color:var(--ink3);text-decoration:none;padding:10px 0}
-html.ae .aenav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--link-line);text-underline-offset:3px}
-html.ae .aebar .themebtn{width:34px;height:34px;border-radius:4px;color:var(--ink2)}
+/* the appearance button as on Accelerate Europe's other trackers: a ring, filled in dark */
+html.ae .aebar .themebtn{width:34px;height:34px;border-radius:50%;color:var(--ink)}
+html.ae .aebar .themebtn::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+html.ae .aebar .themebtn[data-mode="dark"]::before{background:var(--ink)}
+html.ae .aebar .themebtn:hover{background:var(--tint)}
 html.ae .aebar .fbbtn{margin-left:0;border-radius:4px}
 html.ae .top{gap:28px;min-height:58px;padding:0 20px;background:var(--ground);border-bottom:1px solid var(--line)}
-html.ae .top .wm{font:650 17.5px/1 var(--read);letter-spacing:-.02em;color:var(--ink)}
-html.ae .top .pn{font:400 13px/1 var(--ui);color:var(--ink3);padding-left:12px;border-left:1px solid var(--line)}
+/* the tracker's name leads back to the landing view (goHome in map.js) */
+html.ae .top .wm{font:600 17px/1 var(--read);letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+html.ae .top .wm:hover{text-decoration:underline;text-decoration-color:var(--link-line);text-underline-offset:4px}
 html.ae .top .brand{padding-right:28px;border-right:1px solid var(--line);align-self:center;min-height:28px}
 html.ae .tabs{align-self:stretch;gap:26px;margin-right:0}
 html.ae .tabs a{min-height:58px;padding:0 1px;border-radius:0;background:none;box-shadow:none;color:var(--ink3);font:600 16px/1 var(--read);letter-spacing:-.01em;position:relative}
@@ -1228,12 +1230,10 @@ html.ae .tabs a:hover,html.ae .tabs a[aria-current="page"]:hover{color:var(--ink
 html.ae .tabs a[aria-current="page"]{color:var(--ink);font-weight:650;background:none;box-shadow:none}
 html.ae .tabs a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
 html.ae #writeBtn{margin-left:auto}
-@media (max-width:1279px){ html.ae .top .pn{display:none} }
 @media (max-width:899px){ html.ae .top .brand{display:none} }
 @media (max-width:719px){
   html.ae .aebar{min-height:40px;padding:env(safe-area-inset-top,0px) 4px 0 16px;gap:10px}
   html.ae .aebar .aelink{font-size:1rem}
-  html.ae .aenav{display:none}
   html.ae .top{min-height:50px;padding:0 16px}
   html.ae .tabs{display:flex;padding:0;border-radius:0;background:none;gap:0;justify-content:space-between;flex:1}
   html.ae .tabs a,html.ae:not(.share) .tabs a{min-height:50px;padding:0 4px;font-size:16px;letter-spacing:-.01em}
@@ -1275,7 +1275,6 @@ html.ae .h1{font:600 clamp(1.875rem,1.25rem + 2.2vw,2.875rem)/1.08 var(--read);l
 html.ae .h2{font:600 1.375rem/1.2 var(--read);letter-spacing:-.02em}
 html.ae .method p,html.ae .method li{font:400 1.0625rem/1.6 var(--ui)}
 html.ae .method .h2+p{font-size:1.1875rem;line-height:1.55}
-html.ae .mfbody .wtext p.wlead,html.ae .wtext p.wlead{font:400 1.1875rem/1.5 var(--ui);letter-spacing:0}
 html.ae .tchart h2,html.ae .chart h2{font-weight:600}
 html.ae .mkey b{font-weight:650}
 
@@ -1293,6 +1292,74 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
   html.ae .top{min-height:46px}
   html.ae .tabs a{min-height:46px}
 }
+
+/* Type: one scale, as on the readiness tracker, after Jason Hoelscher-Obermaier found too many changes of size as the eye
+   scans (30 November 2026). 13 labels and meta lines, 14 notes and controls, 15.5 rows, 16 reading, 17 card titles,
+   19 the opening sentence, 22 headings, 24 figures, page titles from 30 to 46. Inter at 600 for headings, labels and
+   figures; Source Sans 3 at 400, and 600 where a word stands out. */
+html.ae .bst span,html.ae .mcell span,html.ae .mcell small,html.ae .mhead .mk,html.ae .mlk span,html.ae .tkey,html.ae .tkey span,html.ae .rq-f,html.ae .est span,html.ae .kx>span,html.ae .bval small,html.ae .bsrc,html.ae p.bsrc,html.ae .bsrc a,html.ae p.bsrc a,html.ae .mrow-f em,html.ae .mrow-t small,html.ae .mjt span,html.ae .meta,html.ae .meta b,html.ae .meta span,html.ae .chart-h .n,html.ae .tile span,html.ae .facts dd small,html.ae .tfit-note,html.ae .tfit-note span,html.ae .mnav .n,html.ae .msb .mcount,html.ae .rqd>summary .n{font-size:13px}
+html.ae .mlab,html.ae .rqd>summary,html.ae .grp,html.ae .chip,html.ae .rpill,html.ae .ryr{font-size:13px;font-weight:600;letter-spacing:0}
+html.ae .mfgo,html.ae .bwhy .bwmore,html.ae .mlgb,html.ae .mlgi{font-size:13px;font-weight:600}
+html.ae .mhead .mo,html.ae .mjhead p,html.ae .tsay,html.ae .facts dt,html.ae .mtop .mlayer button,html.ae .mfbtn,html.ae .mworld span,html.ae .segc button,html.ae .mchip,html.ae .kchip,html.ae .btn,html.ae .kfbtn span{font-size:14px}
+html.ae .mchip,html.ae .kchip,html.ae .segc button,html.ae .mtop .mlayer button,html.ae .mfbtn,html.ae .btn{font-weight:600}
+html.ae .mrow-t b,html.ae .bname b,html.ae .msb b,html.ae .ent-body p,html.ae .rp,html.ae .rbody p,html.ae .facts dd,html.ae .mfhd .mfline,html.ae .bwhy .bl,html.ae .mcell b.na{font-size:15.5px}
+html.ae .mrow-t b,html.ae .bname b,html.ae .msb b{font-weight:600;font-family:var(--ui)}
+html.ae .mjt b{font:600 15.5px/1.3 var(--read);letter-spacing:-.005em}
+html.ae .mplain,html.ae .ent-body p.plain,html.ae .wtext p,html.ae .method p,html.ae .method li,html.ae .mback{font-size:16px}
+html.ae .chart-h h2,html.ae .tchart h2,html.ae .board h3,html.ae .rt,html.ae .trsw button{font:600 17px/1.25 var(--read);letter-spacing:-.01em}
+html.ae .method .h2+p{font-size:19px}
+html.ae .wtext p.wlead,html.ae .mfbody .wtext p.wlead,html.ae .mwhy .wtext p.wlead,html.ae .mwhy .wtext p{font:400 16px/1.55 var(--ui);letter-spacing:0;color:var(--ink)} /* the opened text is one size (30 November 2026) */
+html.ae .mt,html.ae .mjhead h2{font:600 22px/1.2 var(--read);letter-spacing:-.02em}
+html.ae .tile b{font:600 min(24px,17.5cqi)/1.1 var(--read);letter-spacing:-.02em}
+html.ae .bst b{font:600 min(24px,16cqi)/1.1 var(--read);letter-spacing:-.02em}
+html.ae .mcell b{font:600 24px/1.1 var(--read);letter-spacing:-.02em}
+html.ae .mrow-f,html.ae .brk,html.ae .mlk b{font:600 14px/1.25 var(--read);letter-spacing:0}
+html.ae .bval,html.ae .mcount b{font:600 15.5px/1.2 var(--read);letter-spacing:-.005em}
+html.ae .mjur b{font-weight:700}
+
+/* Glyphs in place of words where a glyph is universally read (Jason Hoelscher-Obermaier, 30 November 2026): the
+   introduction opens and closes with a chevron, as do the Trends leaderboards; the words stay for screen readers. */
+html.ae .mfgo{width:30px;height:30px;padding:0;justify-content:center;border-radius:50%}
+html.ae .mfgo svg{width:15px;height:15px}
+html.ae .bwhy .bwmore{width:24px;height:24px;padding:0;margin-left:4px;justify-content:center;border-radius:50%;vertical-align:-6px}
+html.ae .bwhy .bwmore svg{width:13px;height:13px}
+html.ae .btop{display:grid;place-items:center;width:36px;min-height:36px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px var(--edge);color:var(--ink)}
+html.ae .btop svg{width:16px;height:16px}
+/* stragglers of the scale */
+html.ae .mkey span,html.ae .board header,html.ae .board header em,html.ae .board header span{font-size:13px}
+html.ae .mkey b{font:600 24px/1.1 var(--read);letter-spacing:-.02em}
+html.ae .mcell b.na{font:400 15.5px/1.2 var(--ui);letter-spacing:0}
+html.ae .mcell small,html.ae .est span,html.ae .tfit-note span,html.ae .chart-h .n{font-weight:600}
+html.ae .tabs a,html.ae .tabs a[aria-current="page"]{font-weight:600}
+html.ae .mworld span,html.ae .kfbtn span{font-weight:600}
+html.ae .sources a{font-size:14px;font-weight:400}
+html.ae .mlists .n,html.ae .tabs .n,html.ae .segc.kbseg button .n,html.ae .rq-f,html.ae .rq-f a.gl,html.ae .rquotes a{font-size:13px}
+html.ae .mfl,html.ae .kth{font:600 13px/1.3 var(--read);letter-spacing:0;text-transform:none;color:var(--ink3)}
+/* count badges on Filter buttons are ink, as orange is kept for the wordmark and the record */
+html.ae .mfbtn .n,html.ae .kfbtn .n{background:var(--ink);color:var(--ground);font-size:12px;font-weight:600}
+html.ae .bname small,html.ae .bname small em{font-size:13px}
+html.ae .mcolist .mcorow em.rb,html.ae .board p,html.ae .board header a.gl,html.ae .msb span,html.ae .ent-run b,html.ae .pol-q b,html.ae table th,html.ae .mkinds .mkind .n,html.ae .pol-tl time{font-size:13px}
+html.ae .mcolist .mcorow em.rb,html.ae .ent-run b,html.ae .pol-q b,html.ae table th{font-weight:600}
+html.ae table td,html.ae table td a,html.ae .mkinds .mkind,html.ae .aefoot a,html.ae .ksh{font-size:14px}
+html.ae .mkinds .mkind{font-weight:600}
+html.ae .pol-q,html.ae .pol-q span,html.ae .mnote,html.ae .mcorow b{font-size:15.5px}
+html.ae .mcorow b{font-weight:600}
+html.ae .mfhead h2{font:600 22px/1.2 var(--read);letter-spacing:-.02em}
+
+/* The headline: the question (Inter 600, 30 px, the page's title) and its answer at lede size above the map on large
+   screens, with the chevron for the rest; on phones the sheet opens with them, the question at 22 px. */
+html.ae .hqw{display:flex;align-items:flex-start;gap:16px;padding:18px 20px 16px 24px}
+html.ae .hq{flex:1;min-width:0;max-width:900px}
+html.ae .hq-q{margin:0;font:600 30px/1.15 var(--read);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+html.ae .hq-a{margin:6px 0 0;font:400 19px/1.45 var(--ui);color:var(--ink2);text-wrap:pretty}
+html.ae .hq-a b{font-weight:600;color:var(--ink);white-space:nowrap}
+html.ae .mfhd.hqbtn{width:auto;min-height:0;padding:2px 0 0;flex:none}
+html.ae .hqp{display:block;width:100%;text-align:left;padding:4px 2px 14px;color:var(--ink)}
+html.ae .hqp .hq-q{display:block;font:600 22px/1.2 var(--read);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+html.ae .hqp .hq-a{display:block;margin-top:6px;font:400 16px/1.45 var(--ui);color:var(--ink2)}
+html.ae .hqp .bwmore{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:4px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--edge);vertical-align:-6px;color:var(--ink)}
+html.ae .hqp .bwmore svg{width:13px;height:13px}
+html.ae .mwhyrow{margin:8px 0 6px}
 
 @media (hover:hover){
   .tabs a:hover{background:var(--line2);color:var(--ink)}
@@ -1385,13 +1452,11 @@ html.ae .aefoot a{font:500 13.5px/1.6 var(--read);color:var(--ink)}
   <div class="fbbar" id="fbBar" role="status" hidden><span>Tap an item to comment</span><button type="button" data-fblist>All comments</button><button type="button" data-fbcancel>Cancel</button></div>
   <div class="aebar">
     <span class="aeid"><a class="aelink" href="https://accelerate-europe.org" target="_blank" rel="noopener"><span class="aew">Accelerate Europe<sup>&#9733;</sup></span></a></span>
-    <nav class="aenav" aria-label="Accelerate Europe"><a href="https://accelerate-europe.org/" target="_blank" rel="noopener">Home</a><a href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener">Resources</a><a href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener">About</a></nav>
     <button type="button" class="themebtn" id="themeBtn" data-themecycle aria-label="Appearance"></button>
   </div>
   <header class="top">
     <div class="brand">
-      <span class="wm">Distributed Training Tracker</span>
-      <span class="pn">Curated by Rafael Andersson Lipcsey</span>
+      <a class="wm" href="#map" data-home>Distributed Training Tracker</a>
     </div>
     <nav class="tabs" aria-label="Sections">
       <a href="#map" data-tab="map">Map</a>
@@ -2250,7 +2315,7 @@ var THEME={word:{light:"Light",dark:"Dark"},
     dark:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 11.2A6.3 6.3 0 0 1 6.8 3.2a6.3 6.3 0 1 0 8 8z"/></svg>'}};
 function themeNow(){ try{ return sessionStorage.getItem("dtt-theme")==="dark"?"dark":"light"; }catch(e){ return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"; } }
 function themeBtnSync(){ var b=$("themeBtn"); if(!b) return; var t=themeNow(), nx=t==="dark"?"light":"dark";
-  if(b._t!==t){ b._t=t; b.innerHTML=THEME.icon[t]; }
+  if(b._t!==t){ b._t=t; b.innerHTML=""; b.setAttribute("data-mode",t); } /* drawn as on Accelerate Europe's other trackers: a ring, filled in dark (ae.css) */
   var l="Appearance: "+THEME.word[t]+". Switch to "+THEME.word[nx]; b.setAttribute("aria-label",l); b.title=l; }
 function themeApply(t,say){
   try{ if(t==="dark") sessionStorage.setItem("dtt-theme","dark"); else sessionStorage.removeItem("dtt-theme"); }catch(e){}
@@ -2477,6 +2542,21 @@ function runMaxK(r){ var min=1e9; pairs(r).forEach(function(p){ var a=xy(SBY[p[0
 /* The zoom at which the map shows about km kilometres across at the run's first site: closer than that the coastline loses its shape. */
 function kSpan(r,km){ var s=SBY[siteIds(r)[0]]; if(!s) return MP.kWorld*140; var c=PROJ([s.lon,s.lat]), a=PROJ.invert([c[0]-.5,c[1]]), b=PROJ.invert([c[0]+.5,c[1]]), perUnit=d3.geoDistance(a,b)*6371; return mapSize()[0]/(km/Math.max(perUnit,.01)); }
 /* The World view button shows once the map is zoomed in, above the zoom buttons where they show, otherwise above the sheet. */
+/* The tracker's name leads back to the landing view, as a site's name does (Jason Hoelscher-Obermaier, 30 November 2026):
+   the Map tab, the Runs layer, nothing open, no search and no filters, the whole world. */
+function goHome(){
+  MP.cmp=null; MP.run=null; MP.focus="link"; MP.drawn=""; MP.q=""; MP.coQ=""; MP.more=false;
+  MP.coT=""; MP.kind=-1; S.trReal=false; MP.regS="all"; MP.regT="all"; stopPlay(); MP.y0=null; MP.y1=null; MP.ctry=""; MP.area=""; MP.reg="world";
+  if(MP.layer!=="runs") setLayer("runs"); MP.jur=""; MP.coSel=""; MP.coCl=null; MP.coAll=""; chooser(null);
+  var q=$("mQ"); if(q) q.value="";
+  if(S.view!=="map"){ location.hash="map"; setTimeout(function(){ if(MP.built) worldView(); },80); return; }
+  try{ history.replaceState(null,"","#map"); }catch(e){}
+  regChips(); syncTimeline(); renderPanel(); $("mBody").scrollTop=0;
+  if(MP.built){ paint(); coPaint(); regPaint(); worldView(); }
+  if(!side()) setDetent("half");
+}
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".mbrief .bgrow")) TR.openFig="epoch-decentralised-growth"; });
+document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("[data-home]"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); goHome(); });
 function worldView(){ if(MP.reg){ MP.reg=""; regChips(); } WT=null; chooser(null); flyTo(fitT(worldBox(),0,true),false,declutter); }
 function syncWorld(){ var b=$("mWorld"); if(!b||!MP.t||!MP.kWorld) return; var on=MP.t.k>MP.kWorld*1.25; if(b.hidden===on) b.hidden=!on; if(!on) return;
   var bottom=side()?(window.matchMedia("(hover:hover)").matches?104:12):(MP.vis||0)+12; if(b._b!==bottom){ b._b=bottom; b.style.bottom=bottom+"px"; } }
@@ -2900,7 +2980,7 @@ function detailHtml(r){
     h+='<dl class="facts"><dt>At this site</dt><dd'+(p&&p.at?"":' class="quiet"')+'>'+(p&&p.at?esc(p.at):"Not given")+'</dd>'+(s.coordNote?'<dt>On the map</dt><dd>'+esc(s.coordNote)+'</dd>':"")+'</dl>';
     if(others.length) h+='<p class="mlab">Other runs here</p><div class="mothers">'+others.map(function(o){ return '<button type="button" data-mpick="'+esc(o.id)+'" data-mf="'+esc(focus)+'"><i class="kd '+kc(o)+'"></i><span><b>'+esc(o.name)+'</b><small>'+esc(o.org)+'</small></span></button>'; }).join("")+'</div>';
   }
-  h+='<p class="mlab">How it ran</p><dl class="facts mhow"><dt>Coordination</dt><dd>'+(r.k>=0?(coordConcept(r.k)?'<button type="button" class="link mcon" data-kbcon="'+coordConcept(r.k)+'">'+COORD[r.k]+'</button>':COORD[r.k]):'<span class="quiet">Not given</span>')+(r.owners||r.nodes||r.sites?'<small class="n">'+[r.sites?factTerm(r.sites,"site","sites","site"):"",r.nodes?factTerm(r.nodes,"node","nodes","node"):"",r.owners?factTerm(r.owners,"owner","owners","owner"):""].filter(Boolean).join(" · ")+'</small>':"")+'</dd>'+(runCos(r).length?'<dt>Companies</dt><dd class="mcos">'+runCos(r).map(function(c){ return '<button type="button" class="kchip" data-mcogo="'+esc(c.id)+'"><i class="cosq t-'+c.type+'"></i>'+esc(c.name)+'</button>'; }).join("")+'</dd>':"")+'<dt>Technical method</dt><dd>'+(r.method?gloss(r.method.charAt(0).toUpperCase()+r.method.slice(1)):'<span class="quiet">Not given</span>')+'</dd><dt>Software</dt><dd>'+(r.software?esc(r.software):'<span class="quiet">Not given</span>')+'</dd></dl>';
+  h+='<p class="mlab">How it ran</p><dl class="facts mhow"><dt>Coordination</dt><dd>'+(r.k>=0?(coordConcept(r.k)?termLabel(COORD[r.k],coordConcept(r.k)).replace('class="gl"','class="gl mcon"'):COORD[r.k]):'<span class="quiet">Not given</span>')+(r.owners||r.nodes||r.sites?'<small class="n">'+[r.sites?factTerm(r.sites,"site","sites","site"):"",r.nodes?factTerm(r.nodes,"node","nodes","node"):"",r.owners?factTerm(r.owners,"owner","owners","owner"):""].filter(Boolean).join(" · ")+'</small>':"")+'</dd>'+(runCos(r).length?'<dt>Companies</dt><dd class="mcos">'+runCos(r).map(function(c){ return '<button type="button" class="kchip" data-mcogo="'+esc(c.id)+'"><i class="cosq t-'+c.type+'"></i>'+esc(c.name)+'</button>'; }).join("")+'</dd>':"")+'<dt>Technical method</dt><dd>'+(r.method?gloss(r.method.charAt(0).toUpperCase()+r.method.slice(1)):'<span class="quiet">Not given</span>')+'</dd><dt>Software</dt><dd>'+(r.software?esc(r.software):'<span class="quiet">Not given</span>')+'</dd></dl>';
   h+=(r.note?'<p class="mnote">'+gloss(r.note)+'</p>':"")+quotesHtml(r)+sourcesHtml(r);
   var d=BY[r.dev];
   h+='<details class="ent mfull"><summary><span class="ent-s"><span class="t">Full record</span>'+CHEV+'</span></summary><div class="ent-body">'+runFacts(r)+(d&&d.status==="approved"&&!wfItem(d)?'<button type="button" class="btn quiet" data-rundb="'+esc(d.id)+'">Open the news entry</button>':"")+'</div></details>';
@@ -3064,11 +3144,23 @@ var INFO='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-widt
 var WHY_SRC=[{n:"Epoch AI, AI Chip Imports explorer (October 2026)",u:"https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer",g:"Secondary"},{n:"Epoch AI, AI Chip Imports data (India and Japan shares calculated from it)",u:"https://epoch.ai/data/ai-chip-imports",g:"Secondary"}];
 /* What the tracker is, in one sentence that shows without a click (Matthias Samwald, 30 November 2026); More opens the rest. */
 var WHY_LINE="This tracker, launched by Accelerate Europe, captures distributed training runs worldwide, the companies building their software and networks, the regulation that bears on them and the trends they show.";
+/* The headline: a question and its answer from the record (Jason Hoelscher-Obermaier's "top takeaway", chosen by him
+   on 30 November 2026 from a mockup). The answer's figures are the record's demonstrated runs, so it stays true as runs
+   are added. On large screens it stands above the map; on phones and short wide screens it opens the sheet. */
+var HQ_Q="Can AI be trained across distant data centres?";
+function hqAnswer(){
+  var real=S.runs.filter(function(r){ return r.ev==="real"; }); if(!real.length) return "";
+  var top=function(f){ return real.filter(function(r){ return r[f]; }).sort(function(a,b){ return b[f]-a[f]; })[0]; }, big=top("params"), far=top("dist");
+  var bn=big?(big.params>=1000?sig4(big.params/1000)+" trillion":big.params>=1?Math.round(big.params)+" billion":sig4(big.params*1000)+" million"):"";
+  return "Increasingly, yes: <b>"+fmtN(real.length)+"</b> "+(real.length===1?"run has":"runs have")+" demonstrated it"+(big?", up to <b>"+bn+"</b> parameters":"")+(far?(big?" and":",")+" across <b>"+fmtN(Math.round(far.dist))+" km</b>":"")+".";
+}
+function hqBtn(){ var a=hqAnswer(); return '<button type="button" class="hqp" data-mwhy aria-haspopup="dialog"><span class="hq-q">'+HQ_Q+'</span>'+(a?'<span class="hq-a">'+a+' <span class="bwmore" title="Why it matters">'+UPARR+'</span></span>':'<span class="bwmore" title="Why it matters">'+UPARR+'</span>')+'</button>'; }
 function whyHtml(){
   var rl=function(id,t){ return '<a href="#knowledge/regulation/'+id+'">'+t+'</a>'; };
   return '<div class="wgrid"><div class="wtext">'+
     '<p class="wlead">The United States has received 72% of the world’s new AI compute since 2022. China received about 10%, the whole European Union 5%, and India and Japan about 1.6% each, leaving middle powers far behind.</p>'+
     '<p>Distributed training, training one model across several physically distant pools of compute under one coordinator, is becoming viable even over long distances and slow connections. Regulation such as the EU’s proposed '+rl("eu-cloud-ai-development-act","Cloud and AI Development Act")+' and China’s plan for a '+rl("cn-national-computing-network-2023","national computing network")+' is starting to incorporate the pooling of compute.</p>'+
+    '<p>'+WHY_LINE+'</p>'+
     '</div>'+
     '<p class="bsrc">Sources: '+WHY_SRC.map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>'; }).join(" · ")+'</p></div>';
 }
@@ -3078,10 +3170,11 @@ function briefHtml(){
   var slow=real.filter(function(r){ return r.link; }).sort(function(a,b){ return a.link-b.link; })[0];
   var eg=briefFig("epoch-decentralised-growth"), efr=briefFig("epoch-frontier-growth");
   var st=function(v,l,href,cls){ return '<a class="bst'+(cls?" "+cls:"")+'" href="'+(href||"#trends")+'"><b class="n">'+v+'</b><span>'+l+'</span></a>'; };
-  /* Epoch's growth estimate leads: it is the trend the record sits in. */
-  var tiles=(eg?st(fmtN(eg.value)+"×","yearly growth of decentralised training compute"+(efr?", against "+fmtN(efr.value)+"× at the frontier (Epoch AI)":" (Epoch AI)"),"#knowledge/methods/epoch","bgrow"):"")+
+  /* Epoch's growth estimate leads: it is the trend the record sits in. Like the other figures it opens Trends, where the same
+     figure's card (source and method) opens with it (Jason Hoelscher-Obermaier, 30 November 2026). */
+  var tiles=(eg?st(fmtN(eg.value)+"×","yearly growth of decentralised training compute"+(efr?", against "+fmtN(efr.value)+"× at the frontier (Epoch AI)":" (Epoch AI)"),"#trends","bgrow"):"")+
     st(fmtN(real.length),"demonstrated runs")+(big?st(fmtParams(big.params),"largest demonstrated model"):"")+(far?st(fmtN(Math.round(far.dist))+" km","longest demonstrated link"):"")+(slow?st(fmtLink(slow.link),"slowest demonstrated link"):"");
-  var md=briefMode(), lead=md==="over"?"":whyBtn();
+  var md=briefMode(), lead=md==="over"?"":hqBtn();
   return '<section class="mbrief'+(md==="phone"?"":" wide")+'" data-bmode="'+md+'" aria-label="In brief">'+lead+'<div class="bstats">'+tiles+'</div></section>';
 }
 /* Where the why text goes: on a large screen it is a field above the map, open at first and folded by its arrow
@@ -3096,16 +3189,17 @@ function syncOver(){
   if(b&&b.getAttribute("data-bmode")!==briefMode()){ var t=document.createElement("div"); t.innerHTML=briefHtml(); if(t.firstChild) b.replaceWith(t.firstChild); b=document.querySelector("#mBody .mbrief"); }
   /* One field for every layer and every panel, so switching layers or opening a run never changes the map's size. */
   var on=briefMode()==="over"&&S.view==="map", f=!whyOpen();
-  var want=on?(f?"f":"o"+S.runs.length+"."+(S.companies||[]).length+"."+(S.rules||[]).length):"off";
+  var want=on?(f?"f":"o")+S.runs.length+"."+(S.companies||[]).length+"."+(S.rules||[]).length:"off";
   if(o.getAttribute("data-st")===want) return;
   o.setAttribute("data-st",want); o.hidden=!on; o.setAttribute("data-f",f?"1":"0");
-  if(on) o.innerHTML='<button type="button" class="mfhd" data-mfield aria-expanded="'+(!f)+'" aria-controls="mFieldBody">'+INFO+'<span class="mfline">'+WHY_LINE+'</span><span class="mfgo">'+(f?'More':'Less')+(f?DOWNARR:UPARR)+'</span></button>'+
+  var a=hqAnswer();
+  if(on) o.innerHTML='<div class="hqw"><div class="hq"><h1 class="hq-q">'+HQ_Q+'</h1>'+(a?'<p class="hq-a">'+a+'</p>':'')+'</div><button type="button" class="mfhd hqbtn" data-mfield aria-expanded="'+(!f)+'" aria-controls="mFieldBody" aria-label="'+(f?'Why it matters':'Hide')+'"><span class="mfgo" title="'+(f?'Why it matters':'Hide')+'">'+(f?DOWNARR:UPARR)+'</span></button></div>'+
     (f?'':'<div class="mfbody" id="mFieldBody">'+whyHtml()+'</div>');
   /* The field takes height from the map, so the map is measured and fitted again. */
   if(MP.built) window.dispatchEvent(new Event("resize"));
 }
 function whyOtherLayer(){ return (MP.layer==="co"&&!MP.coSel&&!MP.coCl&&!MP.coAll)||(MP.layer==="reg"&&!MP.jur); } /* a type or city list opens with its way back, not the brief */
-function whyBtn(){ return '<button type="button" class="bwhy" data-mwhy aria-haspopup="dialog">'+INFO+'<span class="bl">'+WHY_LINE+' <span class="bwmore">More'+UPARR+'</span></span></button>'; }
+function whyBtn(){ return hqBtn(); }
 function openWhy(){ var m=$("mWhy"); if(!m) return; MP.wFrom=document.activeElement; $("mWhyBody").innerHTML=whyHtml(); m.hidden=false; requestAnimationFrame(function(){ m.classList.add("on"); }); var d=m.querySelector(".mfdone"); if(d) d.focus({preventScroll:true}); }
 function closeWhy(){ var m=$("mWhy"); if(!m||m.hidden) return; m.classList.remove("on"); setTimeout(function(){ if(!m.classList.contains("on")) m.hidden=true; },300); var f=MP.wFrom; MP.wFrom=null; if(f&&f.focus&&document.contains(f)) f.focus({preventScroll:true}); }
 function browseHtml(){ return cmpBar()+browseHtml0(); }
@@ -3434,8 +3528,10 @@ function trTiles(){
   var eg=(S.figs||[]).filter(function(f){return f.id==="epoch-decentralised-growth";})[0], efr=(S.figs||[]).filter(function(f){return f.id==="epoch-frontier-growth";})[0];
   if(eg) T.push({v:eg.value,f:function(v){return Math.round(v)+"×";},l:"Yearly growth of decentralised training compute"+(efr?", frontier "+efr.value+"×":""),fig:eg});
   var el=$("trTiles"), pk=$("trTilePick"), pid=pk&&pk.getAttribute("data-id");
-  if(pid&&!T.some(function(t){return t.run&&t.run.id===pid;})) tilePeek(null);
+  if(pid&&!T.some(function(t){return (t.run&&t.run.id===pid)||(t.fig&&t.fig.id===pid);})) tilePeek(null); /* the record's card closes when the filters change its counts */
   el.innerHTML=T.map(function(t,i){ return '<button type="button" class="tile"'+(t.run?' data-trun="'+esc(t.run.id)+'" aria-expanded="'+(t.run.id===pid)+'"':t.fig?' data-trfig="'+esc(t.fig.id)+'" aria-expanded="'+(t.fig.id===pid)+'"':t.go?' data-trgo="'+t.go+'"':' disabled')+(t.fig?' style="grid-column:1/-1"':'')+'><b class="n" data-i="'+i+'">'+t.f(t.v)+'</b><span>'+t.l+'</span>'+(t.run&&!demo(t.run)?'<small>Indicative</small>':'')+'</button>'; }).join("");
+  /* Arriving from the map's growth figure opens the same figure's card here. */
+  if(TR.openFig){ var of=TR.openFig; TR.openFig=null; if(T.some(function(t){ return t.fig&&t.fig.id===of; })&&pk.getAttribute("data-id")!==of) figPeek(of); }
   if(TR.seen) return; TR.seen=true;
   var t0=performance.now(), bs=el.querySelectorAll("b[data-i]");
   var step=function(now){ var p=Math.min(1,(now-t0)/1100), e=ease(p); Array.prototype.forEach.call(bs,function(b){ var t=T[+b.getAttribute("data-i")], v=t.v<10?t.v*e:Math.exp(Math.log(Math.max(1,t.v))*e); b.textContent=t.f(p<1?v:t.v); }); if(p<1) requestAnimationFrame(step); };
@@ -3701,7 +3797,7 @@ function trBoards(){
   bWatch();
 }
 /* Under each board: Show more adds five rows, Top 5 folds it back. */
-function bFoot(key,n,len){ return (len>n||n>5)?'<div class="bfoot">'+(len>n?'<button type="button" class="btop" data-bmore="'+key+'">Show more</button>':'')+(n>5?'<button type="button" class="btop" data-btop="'+key+'">Top 5</button>':'')+'</div>':''; }
+function bFoot(key,n,len){ return (len>n||n>5)?'<div class="bfoot">'+(len>n?'<button type="button" class="btop" data-bmore="'+key+'" aria-label="Show more" title="Show more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>':'')+(n>5?'<button type="button" class="btop" data-btop="'+key+'" aria-label="Show the top 5 only" title="Show the top 5 only"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg></button>':'')+'</div>':''; }
 /* A chart left without points also drops its trend statement, so the card never states a trend it no longer draws. */
 function trNoFit(id){ var n=$(id+"Fit"); if(n){ n.classList.remove("on"); n.innerHTML=""; n._c=null; } var t=$(id+"Tip")||null; if(t) t.classList.remove("on"); }
 function bRow(d,r,i,max){ return '<li><button type="button" class="brow" data-trun="'+esc(r.id)+'" style="--c:'+kcol(r.k)+';--w:'+Math.max(.015,r[d.f]/max).toFixed(3)+'"><span class="brk n">'+(i+1)+'</span><span class="bname"><b>'+esc(r.name)+'</b><small><span>'+esc(d.sub?d.sub(r):r.org)+'</span>'+(demo(r)?"":'<em>Indicative</em>')+'</small></span><span class="bval n">'+d.v(r[d.f])+(d.s?'<small>'+d.s+'</small>':'')+'</span><i></i></button></li>'; }
@@ -3728,7 +3824,7 @@ function trSelect(){
 /* What a run is, in one glance, with the way to the map and to the full record. */
 /* The facts as HTML: each unit that has a definition opens it. */
 function peekFacts(r){ var f=[]; if(r.params) f.push(factTerm(fmtParams(r.params),"parameters","parameters","parameter")); if(r.gpus) f.push(factTerm(fmtN(r.gpus),"accelerator","accelerators","accelerator")); if(r.dist) f.push(esc(fmtN(Math.round(r.dist))+" km")); if(r.eff) f.push(factTerm(effVal(r),"efficiency","efficiency","efficiency")); if(r.owners) f.push(factTerm(fmtN(r.owners),"owner","owners","owner")); if(r.nodes) f.push(factTerm(fmtN(r.nodes),"node","nodes","node")); if(powerW(r)) f.push(esc(fmtPower(powerW(r))+" est.")); return f; }
-function peekActs(r){ return '<div class="tcard-a">'+(r.placed&&r.placed.length?'<button type="button" class="btn primary" data-trmap="'+esc(r.id)+'">Show on the map</button>':'')+'<button type="button" class="btn quiet" data-run="'+esc(r.id)+'">Full record</button></div>'; }
+function peekActs(r){ return '<div class="tcard-a">'+(r.placed&&r.placed.length?'<button type="button" class="btn primary" data-trmap="'+esc(r.id)+'">Show on the map</button>':'')+'<button type="button" class="btn quiet" data-run="'+esc(r.id)+'">Show in Knowledge</button></div>'; } /* named for where it goes, as Show on the map is; Full record is the map's fold in place */
 /* A leaderboard row opens in place; a second tap, or another row, closes it. */
 function boardPeek(btn){
   var li=btn.closest("li"), open=li.querySelector(".bpeek"), r=trRun(btn.getAttribute("data-trun"));
@@ -3747,6 +3843,15 @@ function tilePeek(id){
   el.classList.add("on");
 }
 /* The Epoch tile opens the figure, its note and its source, under the tiles. */
+/* Every tile opens a card in place (30 November 2026): the record's count gives its split by evidence and leads on to the runs. */
+function goPeek(btn){
+  var el=$("trTilePick"), same=el.getAttribute("data-id")==="record", l=trList(), d=l.filter(function(r){ return r.ev==="real"; }).length;
+  Array.prototype.forEach.call(document.querySelectorAll("#trTiles .tile"),function(t){ t.setAttribute("aria-expanded",String(!same&&t.hasAttribute("data-trgo"))); });
+  if(same){ el.innerHTML=""; el.classList.remove("on"); el.removeAttribute("data-id"); return; }
+  el.setAttribute("data-id","record");
+  el.innerHTML='<div class="tcard" style="--c:var(--ink3)"><div class="tcard-h"><span>The record</span><button type="button" class="tx" data-trtclose aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><b class="tcard-t">'+plural(l.length,"run")+(trFiltered()?" in this selection":" on record")+'</b><span class="tcard-m">'+fmtN(d)+' demonstrated · '+fmtN(l.length-d)+' indicative</span><div class="tcard-a"><button type="button" class="btn quiet" data-trkb="'+btn.getAttribute("data-trgo")+'">Show in Knowledge</button></div></div>';
+  el.classList.add("on");
+}
 function figPeek(id){
   var el=$("trTilePick"), f=(S.figs||[]).filter(function(x){return x.id===id;})[0], same=el.getAttribute("data-id")===id;
   Array.prototype.forEach.call(document.querySelectorAll("#trTiles .tile"),function(t){ t.setAttribute("aria-expanded",String(!!f&&!same&&(t.getAttribute("data-trfig")===id))); });
@@ -3789,11 +3894,12 @@ function renderTrends(){
     var f=e.target.closest("[data-trfopen],[data-trfdone],[data-trfclear],[data-trpx],#trFilt");
     if(f&&f.id==="trFilt"){ if(e.target===f){ trFClose(); return; } f=null; }
     if(f){ if(f.hasAttribute("data-trfopen")) trFOpen(); else if(f.hasAttribute("data-trfdone")) trFClose(); else if(f.hasAttribute("data-trfclear")){ S.trReal=false; TR.kind=-1; renderTrends(); } else { if(f.getAttribute("data-trpx")==="ev") S.trReal=false; else TR.kind=-1; renderTrends(); } return; }
-    var t=e.target.closest("[data-trun],[data-trfig],[data-trgo],[data-trk],[data-trmap],[data-trclose],[data-trtclose]"); if(!t) return;
+    var t=e.target.closest("[data-trun],[data-trfig],[data-trgo],[data-trkb],[data-trk],[data-trmap],[data-trclose],[data-trtclose]"); if(!t) return;
     if(t.hasAttribute("data-trun")&&t.closest(".board")) boardPeek(t);
     else if(t.hasAttribute("data-trun")) tilePeek(t.getAttribute("data-trun"));
     else if(t.hasAttribute("data-trfig")) figPeek(t.getAttribute("data-trfig"));
-    else if(t.hasAttribute("data-trgo")){ /* Runs on record opens the runs in the Knowledge base, with the same coordination and evidence chosen */ S.dbTab="runs"; KB.q=""; var kq=$("kbQ"); if(kq) kq.value=""; kClear("runs"); if(TR.kind>=0) KB.k=TR.kind; if(S.trReal) KB.ev="real"; location.hash=t.getAttribute("data-trgo"); }
+    else if(t.hasAttribute("data-trgo")) goPeek(t);
+    else if(t.hasAttribute("data-trkb")){ /* Show in Knowledge opens the runs in the Knowledge base, with the same coordination and evidence chosen */ S.dbTab="runs"; KB.q=""; var kq=$("kbQ"); if(kq) kq.value=""; kClear("runs"); if(TR.kind>=0) KB.k=TR.kind; if(S.trReal) KB.ev="real"; location.hash=t.getAttribute("data-trkb"); }
     else if(t.hasAttribute("data-trtclose")) tilePeek(null);
     else if(t.hasAttribute("data-trk")){ var k=+t.getAttribute("data-trk"); TR.kind=TR.kind===k?-1:k; renderTrends(); }
     else if(t.hasAttribute("data-trmap")){ location.hash="map/"+encodeURIComponent(t.getAttribute("data-trmap")); }
